@@ -1,0 +1,352 @@
+{% extends 'shared/_library_layout.html' %}
+{% load jalali_tags %}
+
+{% block title %}درخواست‌های امانت{% endblock %}
+
+
+{% block content %}
+
+    <div class="container py-5">
+
+        <div class="mb-4">
+
+            <h2 class="fw-bold mb-2">
+                درخواست‌های امانت
+            </h2>
+
+            <p class="text-muted mb-0">
+                درخواست‌های کاربران را بررسی و مدیریت کنید.
+            </p>
+
+        </div>
+
+
+        {% if borrowings %}
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body p-0">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle mb-0">
+
+                            <thead class="table-light">
+
+                            <tr>
+
+                                <th>
+                                    کاربر
+                                </th>
+
+                                <th>
+                                    کتاب
+                                </th>
+
+                                <th>
+                                    تاریخ درخواست
+                                </th>
+
+                                <th>
+                                    وضعیت
+                                </th>
+
+                                <th>
+                                    عملیات
+                                </th>
+
+                            </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                            {% for borrowing in borrowings %}
+
+                                <tr>
+
+                                    <td>
+
+                                        <strong>
+                                            {{ borrowing.user.get_full_name|default:borrowing.user.username }}
+                                        </strong>
+
+                                        <br>
+
+                                        <small class="text-muted">
+                                            {{ borrowing.user.username }}
+                                        </small>
+
+                                    </td>
+
+
+                                    <td>
+
+                                        <strong>
+                                            {{ borrowing.book.title }}
+                                        </strong>
+
+                                        <br>
+
+                                        <small class="text-muted">
+                                            ISBN:
+                                            {{ borrowing.book.isbn }}
+                                        </small>
+
+                                    </td>
+
+
+                                    <td>
+                                        {{ borrowing.borrow_date|to_jalali }}
+                                    </td>
+
+
+                                    <td>
+
+                                        <span class="badge bg-warning-subtle text-warning">
+                                            در حال بررسی
+                                        </span>
+
+                                    </td>
+
+
+                                    <td>
+
+                                        <div class="d-flex gap-2">
+
+                                            <a
+                                                    href="{% url 'approve_borrowing' borrowing.id %}"
+                                                    class="btn btn-sm btn-success"
+                                            >
+                                                <i class="bi bi-check-lg"></i>
+                                                تأیید
+                                            </a>
+
+
+                                            <a
+                                                    href="{% url 'reject_borrowing' borrowing.id %}"
+                                                    class="btn btn-sm btn-outline-danger"
+                                            >
+                                                <i class="bi bi-x-lg"></i>
+                                                رد
+                                            </a>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+{% if page_obj.has_other_pages %}
+
+    <nav
+            aria-label="صفحه‌بندی درخواست‌های امانت"
+            class="mt-4 pb-3"
+    >
+
+        <ul class="pagination justify-content-center flex-wrap mb-0">
+
+
+            <!-- Previous -->
+
+            {% if page_obj.has_previous %}
+
+                <li class="page-item">
+
+                    <a
+                            class="page-link"
+                            href="?page={{ page_obj.previous_page_number }}"
+                            aria-label="صفحه قبلی"
+                    >
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </a>
+
+                </li>
+
+            {% else %}
+
+                <li class="page-item disabled">
+
+                    <span class="page-link">
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </span>
+
+                </li>
+
+            {% endif %}
+
+
+            <!-- First Page -->
+
+            {% if page_obj.number > 3 %}
+
+                <li class="page-item">
+
+                    <a
+                            class="page-link"
+                            href="?page=1"
+                    >
+                        1
+                    </a>
+
+                </li>
+
+                <li class="page-item disabled">
+
+                    <span class="page-link">
+                        ...
+                    </span>
+
+                </li>
+
+            {% endif %}
+
+
+            <!-- Page Numbers -->
+
+            {% for num in page_obj.paginator.page_range %}
+
+                {% if num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+
+                    {% if page_obj.number == num %}
+
+                        <li class="page-item active">
+
+                            <span class="page-link">
+                                {{ num }}
+                            </span>
+
+                        </li>
+
+                    {% else %}
+
+                        <li class="page-item">
+
+                            <a
+                                    class="page-link"
+                                    href="?page={{ num }}"
+                            >
+                                {{ num }}
+                            </a>
+
+                        </li>
+
+                    {% endif %}
+
+                {% endif %}
+
+            {% endfor %}
+
+
+            <!-- Last Page -->
+
+            {% if page_obj.number < page_obj.paginator.num_pages|add:"-2" %}
+
+                <li class="page-item disabled">
+
+                    <span class="page-link">
+                        ...
+                    </span>
+
+                </li>
+
+                <li class="page-item">
+
+                    <a
+                            class="page-link"
+                            href="?page={{ page_obj.paginator.num_pages }}"
+                    >
+                        {{ page_obj.paginator.num_pages }}
+                    </a>
+
+                </li>
+
+            {% endif %}
+
+
+            <!-- Next -->
+
+            {% if page_obj.has_next %}
+
+                <li class="page-item">
+
+                    <a
+                            class="page-link"
+                            href="?page={{ page_obj.next_page_number }}"
+                            aria-label="صفحه بعدی"
+                    >
+
+                        <i class="bi bi-chevron-left"></i>
+
+                    </a>
+
+                </li>
+
+            {% else %}
+
+                <li class="page-item disabled">
+
+                    <span class="page-link">
+
+                        <i class="bi bi-chevron-left"></i>
+
+                    </span>
+
+                </li>
+
+            {% endif %}
+
+
+        </ul>
+
+    </nav>
+
+{% endif %}
+
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body text-center py-5">
+
+                    <i
+                            class="bi bi-check-circle text-success"
+                            style="font-size: 3rem;"
+                    ></i>
+
+                    <h5 class="fw-bold mt-3">
+                        درخواست جدیدی وجود ندارد
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        در حال حاضر هیچ درخواست امانتی برای بررسی وجود ندارد.
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+{% endblock %}

@@ -1,0 +1,277 @@
+{% extends 'shared/_library_layout.html' %}
+
+{% block title %}ثبت کتاب جدید{% endblock %}
+
+
+{% block content %}
+
+    <div class="container-fluid">
+
+        <div class="mb-4">
+
+            <h3 class="fw-bold">
+                ثبت کتاب جدید
+            </h3>
+
+            <p class="text-muted">
+                اطلاعات کتاب جدید را وارد کنید.
+            </p>
+
+        </div>
+
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body p-4">
+
+                <form method="post" enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+
+                    {% if form.non_field_errors %}
+
+                        <div class="alert alert-danger">
+
+                            {{ form.non_field_errors }}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <div class="row g-4">
+
+
+                        <!-- عنوان -->
+
+                        <div class="col-md-6">
+
+                            <label
+                                    for="{{ form.title.id_for_label }}"
+                                    class="form-label"
+                            >
+                                عنوان کتاب
+                            </label>
+
+                            {{ form.title }}
+
+                            {% if form.title.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.title.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- ISBN -->
+
+                        <div class="col-md-6">
+
+                            <label
+                                    for="{{ form.isbn.id_for_label }}"
+                                    class="form-label"
+                            >
+                                شابک
+                            </label>
+
+                            {{ form.isbn }}
+
+                            {% if form.isbn.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.isbn.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- تصویر کتاب -->
+
+                        <div class="col-12">
+
+                            <label
+                                    for="{{ form.image.id_for_label }}"
+                                    class="form-label"
+                            >
+                                تصویر کتاب
+                            </label>
+
+                            {{ form.image }}
+
+                            {% if form.image.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.image.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- نویسندگان -->
+
+                        <div class="col-md-6">
+
+                            <label
+                                    for="{{ form.authors.id_for_label }}"
+                                    class="form-label"
+                            >
+                                نویسندگان
+                            </label>
+
+                            {{ form.authors }}
+
+                            {% if form.authors.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.authors.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- دسته‌بندی -->
+
+                        <div class="col-md-6">
+
+                            <label
+                                    for="{{ form.categories.id_for_label }}"
+                                    class="form-label"
+                            >
+                                دسته‌بندی
+                            </label>
+
+                            {{ form.categories }}
+
+                            {% if form.categories.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.categories.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- تاریخ انتشار -->
+
+                        <div class="col-md-4">
+
+                            <label
+                                    for="{{ form.publication_date.id_for_label }}"
+                                    class="form-label"
+                            >
+                                تاریخ انتشار
+                            </label>
+
+                            {{ form.publication_date }}
+
+                            {% if form.publication_date.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.publication_date.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- تعداد صفحات -->
+
+                        <div class="col-md-4">
+
+                            <label
+                                    for="{{ form.pages.id_for_label }}"
+                                    class="form-label"
+                            >
+                                تعداد صفحات
+                            </label>
+
+                            {{ form.pages }}
+
+                            {% if form.pages.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.pages.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- تعداد نسخه -->
+
+                        <div class="col-md-4">
+
+                            <label
+                                    for="{{ form.quantity.id_for_label }}"
+                                    class="form-label"
+                            >
+                                تعداد نسخه‌های موجود
+                            </label>
+
+                            {{ form.quantity }}
+
+                            {% if form.quantity.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.quantity.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- توضیحات -->
+
+                        <div class="col-12">
+
+                            <label
+                                    for="{{ form.description.id_for_label }}"
+                                    class="form-label"
+                            >
+                                توضیحات
+                            </label>
+
+                            {{ form.description }}
+
+                            {% if form.description.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.description.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <hr class="my-4">
+
+
+                    <div class="d-flex gap-2">
+
+                        <button
+                                type="submit"
+                                class="btn btn-primary"
+                        >
+                            <i class="bi bi-check-lg me-1"></i>
+                            ثبت کتاب
+                        </button>
+
+
+                        <a
+                                href="{% url 'book_list' %}"
+                                class="btn btn-secondary"
+                        >
+                            انصراف
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+{% endblock %}

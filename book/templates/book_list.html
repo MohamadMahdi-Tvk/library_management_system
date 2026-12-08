@@ -1,0 +1,599 @@
+{% extends 'shared/_library_layout.html' %}
+{% load jalali_tags %}
+
+{% block title %}لیست کتاب‌ها{% endblock %}
+
+
+{% block content %}
+
+    <div class="container py-5">
+
+        <!-- Page Header -->
+        <div class="d-flex flex-column flex-md-row
+                    justify-content-between align-items-md-center
+                    gap-3 mb-5">
+
+            <div>
+                <h2 class="fw-bold mb-2">
+                    کتاب‌های کتابخانه
+                </h2>
+
+                <p class="text-muted mb-0">
+                    فهرست کتاب‌های موجود در کتابخانه را مشاهده کنید.
+                </p>
+            </div>
+
+            {% if perms.book.add_book %}
+
+                <a
+                        href="{% url 'create_book' %}"
+                        class="btn btn-primary px-4"
+                >
+                    <i class="bi bi-plus-lg me-1"></i>
+                    افزودن کتاب جدید
+                </a>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Search -->
+        <div class="card border-0 shadow-sm mb-4">
+
+            <div class="card-body p-3">
+
+                <form method="get">
+
+                    <div class="row g-2">
+
+                        <div class="col-md-9">
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    <i class="bi bi-search"></i>
+                                </span>
+
+                                <input
+                                        type="text"
+                                        name="q"
+                                        class="form-control"
+                                        placeholder="جستجوی عنوان کتاب، نویسنده یا ISBN..."
+                                        value="{{ request.GET.q|default:'' }}"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-3">
+
+                            <button
+                                    type="submit"
+                                    class="btn btn-outline-primary w-100"
+                            >
+                                <i class="bi bi-search me-1"></i>
+                                جستجو
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- Books -->
+
+        {% if books %}
+
+            <div class="row g-4">
+
+                {% for book in books %}
+
+                    <div class="col-12 col-md-6 col-xl-4">
+
+                        <div class="card h-100 border-0 shadow-sm overflow-hidden">
+
+                            <!-- Book Image -->
+                            {% if book.image %}
+
+                                <img
+                                        src="{{ book.image.url }}"
+                                        alt="{{ book.title }}"
+                                        class="card-img-top"
+                                        style="
+                                            height: 280px;
+                                            object-fit: cover;
+                                        "
+                                >
+
+                            {% else %}
+
+                                <div
+                                        class="d-flex
+                                               align-items-center
+                                               justify-content-center
+                                               bg-light"
+                                        style="height: 280px;"
+                                >
+                                    <div class="text-center text-muted">
+
+                                        <i
+                                                class="bi bi-book"
+                                                style="font-size: 4rem;"
+                                        ></i>
+
+                                        <div class="mt-2">
+                                            تصویری برای این کتاب ثبت نشده است
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            {% endif %}
+
+
+                            <!-- Book Information -->
+
+                            <div class="card-body p-4">
+
+                                <!-- Book Title -->
+
+                                <div class="d-flex
+                                            justify-content-between
+                                            align-items-start
+                                            gap-3
+                                            mb-3">
+
+                                    <div>
+
+                                        <h5 class="fw-bold mb-1">
+                                            {{ book.title }}
+                                        </h5>
+
+                                        <small class="text-muted">
+                                            ISBN: {{ book.isbn }}
+                                        </small>
+
+                                    </div>
+
+                                    <span
+                                            class="badge bg-success-subtle
+                                                   text-success"
+                                    >
+                                        موجود
+                                    </span>
+
+                                </div>
+
+
+                                <!-- Authors -->
+
+                                <div class="mb-3">
+
+                                    <div class="text-muted small mb-1">
+
+                                        <i class="bi bi-person me-1"></i>
+
+                                        نویسنده
+
+                                    </div>
+
+                                    <div>
+                                        {% if book.author %}
+                                            <span>
+                                                {{ book.author.full_name }}
+                                            </span>
+                                        {% else %}
+                                            <span class="text-muted">
+                                               نویسنده‌ای ثبت نشده است
+                                            </span>
+                                        {% endif %}
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Categories -->
+
+                                <div class="mb-3">
+
+                                    <div class="text-muted small mb-1">
+
+                                        <i class="bi bi-bookmark me-1"></i>
+
+                                        دسته‌بندی
+
+                                    </div>
+
+                                    <div>
+
+                                        {% for category in book.categories.all %}
+
+                                            <span
+                                                    class="badge
+                                                           bg-primary-subtle
+                                                           text-primary
+                                                           me-1 mb-1"
+                                            >
+                                                {{ category.title }}
+                                            </span>
+
+                                        {% empty %}
+
+                                            <span class="text-muted">
+                                                دسته‌بندی ثبت نشده است
+                                            </span>
+
+                                        {% endfor %}
+
+                                    </div>
+
+                                </div>
+
+
+                                <hr>
+
+
+                                <!-- Book Information -->
+
+                                <div class="row g-3 mb-3">
+
+                                    <div class="col-6">
+
+                                        <div class="text-muted small">
+                                            تعداد صفحات
+                                        </div>
+
+                                        <div class="fw-semibold">
+                                            {{ book.pages }}
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="col-6">
+
+                                        <div class="text-muted small">
+                                            تعداد موجود
+                                        </div>
+
+                                        <div class="fw-semibold">
+                                            {{ book.quantity }}
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="col-6">
+
+                                        <div class="text-muted small">
+                                            سال انتشار
+                                        </div>
+
+                                        <div class="fw-semibold">
+                                            {% if book.publication_year %}
+                                                {{ book.publication_year }}
+                                            {% else %}
+                                                بدون تاریخ
+                                            {% endif %}
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="col-6">
+
+                                        <div class="text-muted small">
+                                            تاریخ ثبت
+                                        </div>
+
+                                        <div class="fw-semibold">
+                                            {{ book.created_at|to_jalali }}
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Description -->
+
+                                <div class="mb-3">
+
+                                    <div class="text-muted small mb-1">
+                                        توضیحات
+                                    </div>
+
+                                    {% if book.description %}
+
+                                        <p class="text-secondary small mb-0">
+                                            {{ book.description|truncatechars:120 }}
+                                        </p>
+
+                                    {% else %}
+
+                                        <p class="text-secondary small mb-0">
+                                            بدون توضیحات
+                                        </p>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <!-- Actions -->
+
+                                <div class="d-flex gap-2 mt-4">
+
+                                    <a
+                                            href="{% url 'book_detail' book.id %}"
+                                            class="btn btn-primary"
+                                    >
+                                        <i class="bi bi-eye"></i>
+                                        جزئیات
+                                    </a>
+
+
+                                    {% if perms.book.change_book %}
+
+                                        <a
+                                                href="{% url 'edit_book' book.id %}"
+                                                class="btn btn-outline-secondary"
+                                        >
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+        {% else %}
+
+            <!-- Empty State -->
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body text-center py-5">
+
+                    <div class="mb-3">
+
+                        <i
+                                class="bi bi-search text-muted"
+                                style="font-size: 3rem;"
+                        ></i>
+
+                    </div>
+
+
+                    {% if request.GET.q %}
+
+                        <!-- Search Has No Result -->
+
+                        <h5 class="fw-bold">
+                            نتیجه‌ای پیدا نشد
+                        </h5>
+
+                        <p class="text-muted mb-3">
+
+                            برای عبارت
+
+                            «{{ request.GET.q }}»
+
+                            کتابی پیدا نشد.
+
+                        </p>
+
+                        <a
+                                href="{% url 'book_list' %}"
+                                class="btn btn-outline-primary"
+                        >
+                            <i class="bi bi-arrow-right me-1"></i>
+                            نمایش همه کتاب‌ها
+                        </a>
+
+
+                    {% else %}
+
+                        <!-- No Books -->
+
+                        <h5 class="fw-bold">
+                            کتابی پیدا نشد
+                        </h5>
+
+                        <p class="text-muted mb-0">
+                            هنوز کتابی در کتابخانه ثبت نشده است.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+<!-- Pagination -->
+
+{% if page_obj.has_other_pages %}
+
+    <nav
+            aria-label="صفحه‌بندی کتاب‌ها"
+            class="mt-5"
+    >
+
+        <ul class="pagination justify-content-center flex-wrap">
+
+            <!-- Previous -->
+
+            {% if page_obj.has_previous %}
+
+                <li class="page-item">
+
+                    <a
+                            class="page-link"
+                            href="?page={{ page_obj.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q|urlencode }}{% endif %}"
+                            aria-label="صفحه قبلی"
+                    >
+                        <i class="bi bi-chevron-right"></i>
+                    </a>
+
+                </li>
+
+            {% else %}
+
+                <li class="page-item disabled">
+
+                    <span class="page-link">
+                        <i class="bi bi-chevron-right"></i>
+                    </span>
+
+                </li>
+
+            {% endif %}
+
+
+            <!-- First Page -->
+
+            {% if page_obj.number > 3 %}
+
+                <li class="page-item">
+
+                    <a
+                            class="page-link"
+                            href="?page=1{% if request.GET.q %}&q={{ request.GET.q|urlencode }}{% endif %}"
+                    >
+                        1
+                    </a>
+
+                </li>
+
+                <li class="page-item disabled">
+
+                    <span class="page-link">
+                        ...
+                    </span>
+
+                </li>
+
+            {% endif %}
+
+
+            <!-- Page Numbers -->
+
+            {% for num in page_obj.paginator.page_range %}
+
+                {% if num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+
+                    {% if page_obj.number == num %}
+
+                        <li class="page-item active">
+
+                            <span class="page-link">
+                                {{ num }}
+                            </span>
+
+                        </li>
+
+                    {% else %}
+
+                        <li class="page-item">
+
+                            <a
+                                    class="page-link"
+                                    href="?page={{ num }}{% if request.GET.q %}&q={{ request.GET.q|urlencode }}{% endif %}"
+                            >
+                                {{ num }}
+                            </a>
+
+                        </li>
+
+                    {% endif %}
+
+                {% endif %}
+
+            {% endfor %}
+
+
+            <!-- Last Page -->
+
+            {% if page_obj.number < page_obj.paginator.num_pages|add:"-2" %}
+
+                <li class="page-item disabled">
+
+                    <span class="page-link">
+                        ...
+                    </span>
+
+                </li>
+
+                <li class="page-item">
+
+                    <a
+                            class="page-link"
+                            href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.q %}&q={{ request.GET.q|urlencode }}{% endif %}"
+                    >
+                        {{ page_obj.paginator.num_pages }}
+                    </a>
+
+                </li>
+
+            {% endif %}
+
+
+            <!-- Next -->
+
+            {% if page_obj.has_next %}
+
+                <li class="page-item">
+
+                    <a
+                            class="page-link"
+                            href="?page={{ page_obj.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q|urlencode }}{% endif %}"
+                            aria-label="صفحه بعدی"
+                    >
+                        <i class="bi bi-chevron-left"></i>
+                    </a>
+
+                </li>
+
+            {% else %}
+
+                <li class="page-item disabled">
+
+                    <span class="page-link">
+                        <i class="bi bi-chevron-left"></i>
+                    </span>
+
+                </li>
+
+            {% endif %}
+
+        </ul>
+
+    </nav>
+
+{% endif %}
+
+
+    </div>
+
+{% endblock %}

@@ -1,0 +1,349 @@
+{% extends 'shared/_library_layout.html' %}
+{% load jalali_tags %}
+
+{% block title %}مدیریت امانت‌ها{% endblock %}
+
+{% block content %}
+
+    <div class="container-fluid">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h3 class="fw-bold">
+                    مدیریت امانت‌ها
+                </h3>
+
+                <p class="text-muted">
+                    مدیریت وضعیت کتاب‌های امانت داده شده
+                </p>
+            </div>
+        </div>
+
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table align-middle">
+
+                        <thead>
+                        <tr>
+                            <th>کاربر</th>
+                            <th>کتاب</th>
+                            <th>تاریخ درخواست</th>
+                            <th>مهلت بازگشت</th>
+                            <th>تاریخ بازگشت</th>
+                            <th>وضعیت</th>
+                            <th>عملیات</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        {% for borrowing in borrowings %}
+
+                            <tr>
+
+                                <td>
+                                    {{ borrowing.user.get_full_name|default:borrowing.user.username }}
+                                </td>
+
+                                <td>
+                                    {{ borrowing.book.title }}
+                                </td>
+
+                                <td>
+                                    {{ borrowing.request_date|to_jalali }}
+                                </td>
+
+                                <td>
+                                    {% if borrowing.due_date %}
+                                        {{ borrowing.due_date|to_jalali }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if borrowing.return_date %}
+                                        {{ borrowing.return_date|to_jalali }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+
+                                <td>
+
+                                    {% if borrowing.status == 'pending' %}
+
+                                        <span class="badge bg-warning">
+                                        در حال بررسی
+                                    </span>
+
+                                    {% elif borrowing.status == 'borrowed' %}
+
+                                        <span class="badge bg-primary">
+                                        در حال امانت
+                                    </span>
+
+                                    {% elif borrowing.status == 'returned' %}
+
+                                        <span class="badge bg-success">
+                                        بازگردانده شده
+                                    </span>
+
+                                    {% elif borrowing.status == 'rejected' %}
+
+                                        <span class="badge bg-danger">
+                                        رد شده
+                                    </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    {% if borrowing.status == 'borrowed' %}
+
+                                        <form
+                                                method="post"
+                                                action="{% url 'return_book' borrowing.id %}"
+                                        >
+
+                                            {% csrf_token %}
+
+                                            <button
+                                                    type="submit"
+                                                    class="btn btn-sm btn-success"
+                                            >
+                                                <i class="bi bi-check-circle"></i>
+                                                ثبت بازگشت
+                                            </button>
+
+                                        </form>
+
+                                    {% elif borrowing.status == 'returned' %}
+
+                                        <span class="text-success">
+                                        تحویل گرفته شده
+                                    </span>
+
+                                    {% else %}
+
+                                        <span class="text-muted">
+                                        —
+                                    </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+
+                                <td
+                                        colspan="7"
+                                        class="text-center py-5"
+                                >
+                                    هیچ امانتی ثبت نشده است.
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+<!-- Pagination -->
+
+{% if page_obj.has_other_pages %}
+
+    <nav
+            aria-label="صفحه‌بندی امانت‌ها"
+            class="mt-4 pb-3"
+    >
+
+        <ul class="pagination justify-content-center flex-wrap mb-0">
+
+
+            <!-- Previous -->
+
+            {% if page_obj.has_previous %}
+
+                <li class="page-item">
+
+                    <a
+                            class="page-link"
+                            href="?page={{ page_obj.previous_page_number }}"
+                            aria-label="صفحه قبلی"
+                    >
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </a>
+
+                </li>
+
+            {% else %}
+
+                <li class="page-item disabled">
+
+                    <span class="page-link">
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </span>
+
+                </li>
+
+            {% endif %}
+
+
+            <!-- First Page -->
+
+            {% if page_obj.number > 3 %}
+
+                <li class="page-item">
+
+                    <a
+                            class="page-link"
+                            href="?page=1"
+                    >
+                        1
+                    </a>
+
+                </li>
+
+                <li class="page-item disabled">
+
+                    <span class="page-link">
+                        ...
+                    </span>
+
+                </li>
+
+            {% endif %}
+
+
+            <!-- Page Numbers -->
+
+            {% for num in page_obj.paginator.page_range %}
+
+                {% if num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+
+                    {% if page_obj.number == num %}
+
+                        <li class="page-item active">
+
+                            <span class="page-link">
+                                {{ num }}
+                            </span>
+
+                        </li>
+
+                    {% else %}
+
+                        <li class="page-item">
+
+                            <a
+                                    class="page-link"
+                                    href="?page={{ num }}"
+                            >
+                                {{ num }}
+                            </a>
+
+                        </li>
+
+                    {% endif %}
+
+                {% endif %}
+
+            {% endfor %}
+
+
+            <!-- Last Page -->
+
+            {% if page_obj.number < page_obj.paginator.num_pages|add:"-2" %}
+
+                <li class="page-item disabled">
+
+                    <span class="page-link">
+                        ...
+                    </span>
+
+                </li>
+
+                <li class="page-item">
+
+                    <a
+                            class="page-link"
+                            href="?page={{ page_obj.paginator.num_pages }}"
+                    >
+                        {{ page_obj.paginator.num_pages }}
+                    </a>
+
+                </li>
+
+            {% endif %}
+
+
+            <!-- Next -->
+
+            {% if page_obj.has_next %}
+
+                <li class="page-item">
+
+                    <a
+                            class="page-link"
+                            href="?page={{ page_obj.next_page_number }}"
+                            aria-label="صفحه بعدی"
+                    >
+
+                        <i class="bi bi-chevron-left"></i>
+
+                    </a>
+
+                </li>
+
+            {% else %}
+
+                <li class="page-item disabled">
+
+                    <span class="page-link">
+
+                        <i class="bi bi-chevron-left"></i>
+
+                    </span>
+
+                </li>
+
+            {% endif %}
+
+
+        </ul>
+
+    </nav>
+
+{% endif %}
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+{% endblock %}

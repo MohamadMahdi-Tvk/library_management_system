@@ -1,0 +1,181 @@
+{% extends 'shared/_library_layout.html' %}
+
+{% block title %}افزودن نویسنده{% endblock %}
+
+{% block content %}
+
+    <div class="container-fluid">
+
+        <div class="row justify-content-center">
+
+            <div class="col-12 col-md-10 col-lg-8 col-xl-6">
+
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-body p-4 p-md-5">
+
+
+                        <!-- Page Header -->
+
+                        <div class="mb-4">
+
+                            <h3 class="fw-bold mb-2">
+
+                                <i class="bi bi-person-plus me-2"></i>
+
+                                افزودن نویسنده
+
+                            </h3>
+
+                            <p class="text-muted mb-0">
+
+                                اطلاعات نویسنده جدید را وارد کنید.
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- Form -->
+
+                        <form
+                                method="post"
+                                enctype="multipart/form-data"
+                        >
+
+                            {% csrf_token %}
+
+
+                            <!-- Full Name -->
+
+                            <div class="mb-4">
+
+                                <label
+                                        for="{{ form.full_name.id_for_label }}"
+                                        class="form-label fw-semibold"
+                                >
+
+                                    نام و نام خانوادگی
+
+                                </label>
+
+                                {{ form.full_name }}
+
+                                {% if form.full_name.errors %}
+
+                                    <div class="text-danger small mt-2">
+
+                                        {{ form.full_name.errors }}
+
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- Author Image -->
+
+                            <div class="mb-4">
+
+                                <label
+                                        for="{{ form.image.id_for_label }}"
+                                        class="form-label fw-semibold"
+                                >
+
+                                    تصویر نویسنده
+
+                                </label>
+
+                                {{ form.image }}
+
+                                <div class="form-text">
+
+                                    تصویر نویسنده را انتخاب کنید.
+
+                                </div>
+
+                                {% if form.image.errors %}
+
+                                    <div class="text-danger small mt-2">
+
+                                        {{ form.image.errors }}
+
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- Biography -->
+
+                            <div class="mb-4">
+
+                                <label
+                                        for="{{ form.bio.id_for_label }}"
+                                        class="form-label fw-semibold"
+                                >
+
+                                    زندگی نامه
+
+                                </label>
+
+                                {{ form.bio }}
+
+                                {% if form.bio.errors %}
+
+                                    <div class="text-danger small mt-2">
+
+                                        {{ form.bio.errors }}
+
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- Buttons -->
+
+                            <div class="d-flex
+                                    flex-column
+                                    flex-sm-row
+                                    gap-2">
+
+                                <button
+                                        type="submit"
+                                        class="btn btn-primary"
+                                >
+
+                                    <i class="bi bi-check-lg me-1"></i>
+
+                                    ثبت نویسنده
+
+                                </button>
+
+
+                                <a
+                                        href="{% url 'author_list' %}"
+                                        class="btn btn-outline-secondary"
+                                >
+
+                                    انصراف
+
+                                </a>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+{% endblock %}

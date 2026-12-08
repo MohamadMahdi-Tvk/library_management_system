@@ -1,0 +1,242 @@
+{% extends 'shared/_layout_register_login.html' %}
+
+{% block title %}ثبت نام{% endblock %}
+
+{% block content %}
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4 p-md-5">
+
+                        <div class="text-center mb-4">
+
+                            <h2 class="fw-bold">ایجاد حساب کاربری</h2>
+
+                            <p class="text-muted mb-0">
+                                اطلاعات خود را برای ثبت نام وارد کنید
+                            </p>
+
+                        </div>
+
+
+                        <form method="post">
+
+                            {% csrf_token %}
+
+                            {% if form.non_field_errors %}
+
+                                <div class="alert alert-danger">
+
+                                    {% for error in form.non_field_errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+
+                                </div>
+
+                            {% endif %}
+
+
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+
+                                    <label
+                                            for="{{ form.username.id_for_label }}"
+                                            class="form-label"
+                                    >
+                                        {{ form.username.label }}
+                                    </label>
+
+                                    {{ form.username }}
+
+                                    {% for error in form.username.errors %}
+                                        <div class="text-danger small mt-1">
+                                            {{ error }}
+                                        </div>
+                                    {% endfor %}
+
+                                </div>
+
+
+                                {% comment %}<div class="col-md-6">
+                                    <label
+                                            for="{{ form.email.id_for_label }}"
+                                            class="form-label"
+                                    >
+                                        {{ form.email.label }}
+                                    </label>
+
+                                    {{ form.email }}
+
+                                    {% for error in form.email.errors %}
+                                        <div class="text-danger small mt-1">
+                                            {{ error }}
+                                        </div>
+                                    {% endfor %}
+                                </div>{% endcomment %}
+
+
+                                <div class="col-md-6">
+
+                                    <label
+                                            for="{{ form.first_name.id_for_label }}"
+                                            class="form-label"
+                                    >
+                                        {{ form.first_name.label }}
+                                    </label>
+
+                                    {{ form.first_name }}
+
+                                    {% for error in form.first_name.errors %}
+                                        <div class="text-danger small mt-1">
+                                            {{ error }}
+                                        </div>
+                                    {% endfor %}
+
+                                </div>
+
+
+                                <div class="col-md-6">
+
+                                    <label
+                                            for="{{ form.last_name.id_for_label }}"
+                                            class="form-label"
+                                    >
+                                        {{ form.last_name.label }}
+                                    </label>
+
+                                    {{ form.last_name }}
+
+                                    {% for error in form.last_name.errors %}
+                                        <div class="text-danger small mt-1">
+                                            {{ error }}
+                                        </div>
+                                    {% endfor %}
+
+                                </div>
+
+
+                                <div class="col-md-6">
+
+                                    <label
+                                            for="{{ form.phone_number.id_for_label }}"
+                                            class="form-label"
+                                    >
+                                        {{ form.phone_number.label }}
+                                    </label>
+
+                                    {{ form.phone_number }}
+
+                                    {% for error in form.phone_number.errors %}
+                                        <div class="text-danger small mt-1">
+                                            {{ error }}
+                                        </div>
+                                    {% endfor %}
+
+                                </div>
+
+
+                                <div class="col-md-6">
+
+                                    <label
+                                            for="{{ form.password1.id_for_label }}"
+                                            class="form-label"
+                                    >
+                                        {{ form.password1.label }}
+                                    </label>
+
+                                    {{ form.password1 }}
+
+                                    {% for error in form.password1.errors %}
+                                        <div class="text-danger small mt-1">
+                                            {{ error }}
+                                        </div>
+                                    {% endfor %}
+
+                                </div>
+
+
+                                <div class="col-md-6">
+
+                                    <label
+                                            for="{{ form.password2.id_for_label }}"
+                                            class="form-label"
+                                    >
+                                        {{ form.password2.label }}
+                                    </label>
+
+                                    {{ form.password2 }}
+
+                                    {% for error in form.password2.errors %}
+                                        <div class="text-danger small mt-1">
+                                            {{ error }}
+                                        </div>
+                                    {% endfor %}
+
+                                </div>
+
+
+                                <div class="col-12">
+
+                                    <label
+                                            for="{{ form.address.id_for_label }}"
+                                            class="form-label"
+                                    >
+                                        {{ form.address.label }}
+                                    </label>
+
+                                    {{ form.address }}
+
+                                    {% for error in form.address.errors %}
+                                        <div class="text-danger small mt-1">
+                                            {{ error }}
+                                        </div>
+                                    {% endfor %}
+
+                                </div>
+
+
+                                <div class="col-12 mt-4">
+
+                                    <button
+                                            type="submit"
+                                            class="btn btn-primary w-100 py-2"
+                                    >
+                                        ثبت نام
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </form>
+
+
+                        <div class="text-center mt-4">
+
+                        <span class="text-muted">
+                            قبلاً حساب کاربری ساخته‌اید؟
+                        </span>
+
+                            <a
+                                    href="{% url 'login' %}"
+                                    class="text-decoration-none fw-bold"
+                            >
+                                وارد شوید
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+{% endblock %}

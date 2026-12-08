@@ -1,0 +1,94 @@
+<section class="stats-section">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <!-- Books -->
+            <div class="col-12 col-sm-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon books-icon">
+                        <i class="bi bi-book"></i>
+                    </div>
+
+                    <div class="stat-number">
+                        {{ total_books }}
+                    </div>
+
+                    <p class="stat-title">
+                        تعداد کتاب‌ها
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Authors -->
+            <div class="col-12 col-sm-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon authors-icon">
+                        <i class="bi bi-pen"></i>
+                    </div>
+
+                    <div class="stat-number">
+                        {{ total_authors }}
+                    </div>
+
+                    <p class="stat-title">
+                        تعداد نویسندگان
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Users -->
+            <div class="col-12 col-sm-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon users-icon">
+                        <i class="bi bi-people"></i>
+                    </div>
+
+                    <div class="stat-number">
+                        {{ total_users }}
+                    </div>
+
+                    <p class="stat-title">
+                        تعداد کاربران
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Borrowings -->
+            <div class="col-12 col-sm-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon borrow-icon">
+                        <i class="bi bi-arrow-left-right"></i>
+                    </div>
+
+                    <div class="stat-number">
+                        {{ active_borrowings }}
+                    </div>
+
+                    <p class="stat-title">
+                        کتاب‌های امانت داده شده
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>

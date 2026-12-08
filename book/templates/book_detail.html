@@ -1,0 +1,373 @@
+{% extends 'shared/_library_layout.html' %}
+{% load jalali_tags %}
+
+{% block title %}جزئیات کتاب{% endblock %}
+
+{% block content %}
+
+    <div class="container-fluid">
+
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+                <h2 class="fw-bold mb-1">
+                    جزئیات کتاب
+                </h2>
+
+                <p class="text-muted mb-0">
+                    اطلاعات کامل کتاب
+                </p>
+            </div>
+
+            <a href="{% url 'book_list' %}"
+               class="btn btn-outline-secondary">
+
+                <i class="bi bi-arrow-right"></i>
+                بازگشت به کتاب‌ها
+
+            </a>
+
+        </div>
+
+
+        <!-- Book Information -->
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body p-4">
+
+                <!-- Book Main Information -->
+                <div class="row g-4 align-items-center mb-4">
+
+                    <!-- Book Image -->
+                    <div class="col-md-3 text-center">
+
+                        {% if book.image %}
+
+                            <img
+                                    src="{{ book.image.url }}"
+                                    alt="{{ book.title }}"
+                                    class="img-fluid rounded shadow-sm"
+                                    style="
+                                width: 100%;
+                                max-width: 250px;
+                                height: 320px;
+                                object-fit: cover;
+                            "
+                            >
+
+                        {% else %}
+
+                            <div
+                                    class="d-flex flex-column justify-content-center align-items-center
+                                   bg-light border rounded text-muted"
+                                    style="
+                                width: 100%;
+                                max-width: 250px;
+                                height: 320px;
+                                margin: 0 auto;
+                            "
+                            >
+
+                                <i class="bi bi-book"
+                                   style="font-size: 4rem;">
+                                </i>
+
+                                <span class="mt-2">
+                                تصویری ثبت نشده است
+                            </span>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- Book Title and ISBN -->
+                    <div class="col-md-9">
+
+                        <h3 class="fw-bold mb-3">
+                            {{ book.title }}
+                        </h3>
+
+                        <div class="mb-3">
+
+                        <span class="badge bg-primary">
+                            ISBN: {{ book.isbn }}
+                        </span>
+
+                        </div>
+
+                        {% if book.description %}
+
+                            <p class="text-muted mb-0">
+                                {{ book.description }}
+                            </p>
+
+                        {% else %}
+
+                            <p class="text-muted mb-0">
+                                توضیحاتی برای این کتاب ثبت نشده است.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <hr class="my-4">
+
+
+                <div class="row g-4">
+
+                    <!-- Authors -->
+                    <div class="col-md-6">
+
+                        <div class="border rounded p-3 h-100">
+
+                            <h6 class="fw-bold mb-3">
+
+                                <i class="bi bi-people"></i>
+
+                                نویسندگان
+
+                            </h6>
+
+                            {% if book.author %}
+                                <span>
+                                    {{ book.author.full_name }}
+                                </span>
+                            {% else %}
+                                <span class="text-muted">
+                                    نویسنده‌ای ثبت نشده است
+                                </span>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Categories -->
+                    <div class="col-md-6">
+
+                        <div class="border rounded p-3 h-100">
+
+                            <h6 class="fw-bold mb-3">
+
+                                <i class="bi bi-tags"></i>
+
+                                دسته‌بندی‌ها
+
+                            </h6>
+
+                            {% for category in book.categories.all %}
+
+                                <span class="badge bg-light text-dark border me-1 mb-1">
+                                {{ category.title }}
+                            </span>
+
+                            {% empty %}
+
+                                <span class="text-muted">
+                                دسته‌بندی‌ای ثبت نشده است.
+                            </span>
+
+                            {% endfor %}
+
+                        </div>
+                    </div>
+
+                    <!-- Publication Date -->
+                    <div class="col-md-4">
+
+                        <div class="border rounded p-3">
+
+                            <small class="text-muted d-block">
+                                سال انتشار
+                            </small>
+
+                            <strong>
+                                {% if book.publication_year %}
+                                    {{ book.publication_year }}
+                                {% else %}
+                                    بدون تاریخ
+                                {% endif %}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Pages -->
+                    <div class="col-md-4">
+
+                        <div class="border rounded p-3">
+
+                            <small class="text-muted d-block">
+                                تعداد صفحات
+                            </small>
+
+                            <strong>
+                                {{ book.pages }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Quantity -->
+                    <div class="col-md-4">
+
+                        <div class="border rounded p-3">
+
+                            <small class="text-muted d-block">
+                                تعداد نسخه‌ها
+                            </small>
+
+                            <strong>
+                                {{ book.quantity }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Created Date -->
+                    <div class="col-md-6">
+
+                        <div class="border rounded p-3">
+
+                            <small class="text-muted d-block">
+                                تاریخ ثبت
+                            </small>
+
+                            <strong>
+                                {{ book.created_at|to_jalali }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Updated Date -->
+                    <div class="col-md-6">
+
+                        <div class="border rounded p-3">
+
+                            <small class="text-muted d-block">
+                                آخرین بروزرسانی
+                            </small>
+
+                            <strong>
+                                {{ book.updated_at|to_jalali }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Actions -->
+                <div class="d-flex gap-2 mt-4 flex-wrap">
+
+                    <a
+                            href="{% url 'book_list' %}"
+                            class="btn btn-secondary"
+                    >
+
+                        <i class="bi bi-arrow-right"></i>
+
+                        بازگشت
+
+                    </a>
+
+
+                    {% if perms.book.change_book %}
+
+                        <a
+                                href="{% url 'edit_book' book.id %}"
+                                class="btn btn-warning"
+                        >
+
+                            <i class="bi bi-pencil"></i>
+
+                            ویرایش کتاب
+
+                        </a>
+
+                    {% endif %}
+
+
+                    {% if request.user.groups.all %}
+
+                        {% if is_member %}
+
+                            {% if user_borrowing %}
+
+                                {% if user_borrowing.status == 'pending' %}
+
+                                    <button
+                                            type="button"
+                                            class="btn btn-warning"
+                                            disabled
+                                    >
+
+                                        <i class="bi bi-hourglass-split"></i>
+
+                                        در حال بررسی
+
+                                    </button>
+
+                                {% elif user_borrowing.status == 'borrowed' %}
+
+                                    <button
+                                            type="button"
+                                            class="btn btn-success"
+                                            disabled
+                                    >
+
+                                        <i class="bi bi-check-circle"></i>
+
+                                        در حال امانت
+
+                                    </button>
+
+                                {% endif %}
+
+                            {% else %}
+
+                                <a
+                                        href="{% url 'request_borrow' book.id %}"
+                                        class="btn btn-success"
+                                >
+
+                                    <i class="bi bi-journal-plus"></i>
+
+                                    درخواست امانت
+
+                                </a>
+
+                            {% endif %}
+
+                        {% endif %}
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+{% endblock %}

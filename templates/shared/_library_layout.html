@@ -1,0 +1,381 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+            کتابخانه
+        {% endblock %}
+    </title>
+
+    {% include 'shared/header_references.html' %}
+
+    <style>
+
+        body {
+            background-color: #f5f7fb;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .library-navbar {
+            height: 70px;
+            background: #ffffff;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .library-brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #212529;
+            text-decoration: none;
+        }
+
+        .library-brand:hover {
+            color: #0d6efd;
+        }
+
+
+        /* ================= SIDEBAR ================= */
+
+        .library-sidebar {
+            width: 250px;
+            min-height: calc(100vh - 70px);
+            background: #ffffff;
+            border-left: 1px solid #e9ecef;
+            position: sticky;
+            top: 70px;
+        }
+
+        .sidebar-title {
+            font-size: 0.8rem;
+            color: #9aa0a6;
+            font-weight: 600;
+            padding: 20px 20px 10px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            margin: 4px 12px;
+            padding: 11px 14px;
+
+            color: #495057;
+            text-decoration: none;
+
+            border-radius: 10px;
+
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-link:hover {
+            background-color: #f1f5ff;
+            color: #0d6efd;
+        }
+
+        .sidebar-link.active {
+            background-color: #eaf2ff;
+            color: #0d6efd;
+            font-weight: 600;
+        }
+
+
+        /* ================= MAIN CONTENT ================= */
+
+        .library-content {
+            min-width: 0;
+            flex: 1;
+            padding: 35px;
+        }
+
+
+        /* ================= USER ================= */
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: #eaf2ff;
+            color: #0d6efd;
+            font-weight: 700;
+            overflow: hidden;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 991px) {
+
+            .library-sidebar {
+                width: 220px;
+            }
+
+            .library-content {
+                padding: 25px;
+            }
+
+        }
+
+
+        @media (max-width: 767px) {
+
+            .library-sidebar {
+                display: none;
+            }
+
+            .library-content {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= TOP NAVBAR ================= -->
+
+<nav class="library-navbar">
+
+    <div class="container-fluid h-100">
+
+        <div class="d-flex align-items-center
+                    justify-content-between h-100">
+
+
+            <!-- Brand -->
+
+            <a
+                    href="{% url 'home_page' %}"
+                    class="library-brand"
+            >
+
+                <i class="bi bi-book-half me-1"></i>
+
+                کتابخانه من
+
+            </a>
+
+
+            <!-- User -->
+
+            <div class="d-flex align-items-center gap-2 gap-md-3">
+
+                <button
+                        type="button"
+                        class="btn btn-outline-secondary btn-sm theme-toggle"
+                        data-theme-toggle
+                        aria-label="فعال کردن تم تاریک"
+                >
+                    <i class="bi bi-moon-stars" data-theme-icon></i>
+                    <span class="d-none d-lg-inline ms-1" data-theme-label>تم تاریک</span>
+                </button>
+
+                {% if user.is_authenticated %}
+
+                    <div class="d-none d-md-block text-end">
+
+                        <div class="fw-semibold">
+
+                            {% if user.first_name or user.last_name %}
+
+                                {{ user.first_name }}
+                                {{ user.last_name }}
+
+                            {% else %}
+
+                                {{ user.username }}
+
+                            {% endif %}
+
+                        </div>
+
+                        <small class="text-muted">
+                            کاربر سیستم
+                        </small>
+
+                    </div>
+
+
+                    <div class="user-avatar">
+                        {% if user.profile_image %}
+                            <img src="{{ user.profile_image.url }}" alt="{{ user.username }}">
+                        {% else %}
+                            {% if user.first_name %} {{ user.first_name|first|upper }}
+                            {% else %}
+                                {{ user.username|first|upper }}
+                            {% endif %}
+                        {% endif %}
+                    </div>
+
+
+                    <a
+                            href="{% url 'logout' %}"
+                            class="btn btn-outline-danger btn-sm"
+                    >
+                        خروج
+                    </a>
+
+                {% else %}
+
+                    <a
+                            href="{% url 'login' %}"
+                            class="btn btn-outline-primary btn-sm"
+                    >
+                        ورود
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= PAGE STRUCTURE ================= -->
+
+<div class="d-flex">
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="library-sidebar">
+
+
+        <div class="sidebar-title">
+            منوی کتابخانه
+        </div>
+
+
+        <a href="{% url 'dashboard' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+            <i class="bi bi-grid"></i>
+            داشبورد
+        </a>
+
+
+        <a href="{% url 'book_list' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'book_list' %}active{% endif %}">
+            <i class="bi bi-book"></i>
+            کتاب‌ها
+        </a>
+
+
+        <a href="{% url 'author_list' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'author_list' %}active{% endif %}">
+            <i class="bi bi-person-lines-fill"></i>
+            نویسندگان
+        </a>
+
+
+        <a href="{% url 'category_list' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'category_list' %}active{% endif %}">
+            <i class="bi bi-tags"></i>
+            دسته‌بندی‌ها
+        </a>
+
+
+        <a href="{% url 'my_borrowings' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'my_borrowings' %}active{% endif %}">
+            <i class="bi bi-journal-check"></i>
+            امانت‌های من
+        </a>
+
+
+        <hr class="mx-3">
+
+
+        <div class="sidebar-title">
+            حساب کاربری
+        </div>
+
+
+        <a href="{% url 'profile' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+            <i class="bi bi-person"></i>
+            پروفایل
+        </a>
+
+
+        <a
+                href="{% url 'home_page' %}"
+                class="sidebar-link"
+        >
+            <i class="bi bi-house"></i>
+            صفحه اصلی
+        </a>
+
+
+        <hr class="mx-3">
+
+
+        {% if perms.book.view_borrowing %}
+            <div class="sidebar-title">
+                امانت ها
+            </div>
+            <a href="{% url 'borrowing_requests' %}"
+               class="sidebar-link {% if request.resolver_match.url_name == 'borrowing_requests' %}active{% endif %}">
+                <i class="bi bi-person"></i>
+                درخواست ها
+            </a>
+            <a href="{% url 'borrowing_management' %}"
+               class="sidebar-link {% if request.resolver_match.url_name == 'borrowing_management' %}active{% endif %}">
+                <i class="bi bi-person"></i>
+                مدیریت امانت ها
+            </a>
+        {% endif %}
+
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="library-content">
+
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+
+
+</div>
+
+
+{% include 'shared/footer_references.html' %}
+
+
+</body>
+
+</html>

@@ -1,0 +1,99 @@
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="section-title">
+                دسترسی سریع
+            </h2>
+
+            <p class="text-muted mt-2">
+                به بخش‌های مختلف کتابخانه دسترسی پیدا کنید
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-12 col-md-4">
+
+                <a href="{% url 'book_list' %}" class="text-decoration-none text-dark">
+
+                    <div class="quick-card">
+
+                        <i class="bi bi-book"></i>
+
+                        <h5>
+                            کتاب‌ها
+                        </h5>
+
+                        <p>
+                            مشاهده فهرست کتاب‌ها و پیدا کردن
+                            کتاب مورد علاقه خود.
+                        </p>
+
+                        <span class="text-primary">
+                            مشاهده کتاب‌ها
+                            <i class="bi bi-arrow-left"></i>
+                        </span>
+
+                    </div>
+                </a>
+            </div>
+
+
+            <div class="col-12 col-md-4">
+
+                <a href="{% url 'author_list' %}" class="text-decoration-none text-dark">
+
+                    <div class="quick-card">
+
+                        <i class="bi bi-person-lines-fill"></i>
+
+                        <h5>
+                            نویسندگان
+                        </h5>
+
+                        <p>
+                            مشاهده نویسندگان و کتاب‌های
+                            نوشته شده توسط آنها.
+                        </p>
+
+                        <span class="text-primary">
+                            مشاهده نویسندگان
+                            <i class="bi bi-arrow-left"></i>
+                        </span>
+                    </div>
+                </a>
+            </div>
+
+
+            <div class="col-12 col-md-4">
+
+                <a href="{% url 'my_borrowings' %}" class="text-decoration-none text-dark">
+
+                    <div class="quick-card">
+
+                        <i class="bi bi-bookmark-check"></i>
+
+                        <h5>
+                            امانت‌های من
+                        </h5>
+
+                        <p>
+                            مشاهده کتاب‌هایی که در حال حاضر
+                            به امانت گرفته‌اید.
+                        </p>
+
+                        <span class="text-primary">
+                            مشاهده امانت‌ها
+                            <i class="bi bi-arrow-left"></i>
+                        </span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,210 @@
+{% extends 'shared/_library_layout.html' %}
+
+{% block title %}
+    ویرایش نویسنده
+{% endblock %}
+
+
+{% block content %}
+
+    <div class="container-fluid">
+
+        <!-- Page Header -->
+
+        <div class="mb-4">
+
+            <h2 class="fw-bold mb-2">
+                ویرایش نویسنده
+            </h2>
+
+            <p class="text-muted mb-0">
+                اطلاعات نویسنده را ویرایش کنید.
+            </p>
+
+        </div>
+
+
+        <!-- Edit Author Card -->
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body p-4 p-md-5">
+
+                <form
+                        method="post"
+                        enctype="multipart/form-data"
+                >
+
+                    {% csrf_token %}
+
+
+                    <!-- Form Errors -->
+
+                    {% if form.non_field_errors %}
+
+                        <div class="alert alert-danger">
+
+                            {% for error in form.non_field_errors %}
+
+                                <div>
+                                    {{ error }}
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <div class="row g-4">
+
+
+                        <!-- Author Name -->
+
+                        <div class="col-12">
+
+                            <label
+                                    for="{{ form.full_name.id_for_label }}"
+                                    class="form-label"
+                            >
+                                {{ form.full_name.label }}
+                            </label>
+
+                            {{ form.full_name }}
+
+                            {% for error in form.full_name.errors %}
+
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+
+                        <!-- Author Image -->
+
+                        <div class="col-12">
+
+                            <label
+                                    for="{{ form.image.id_for_label }}"
+                                    class="form-label"
+                            >
+                                {{ form.image.label }}
+                            </label>
+
+
+                            {% if author.image %}
+
+                                <div class="mb-3">
+
+                                    <div class="text-muted small mb-2">
+                                        تصویر فعلی:
+                                    </div>
+
+                                    <img
+                                            src="{{ author.image.url }}"
+                                            alt="{{ author.full_name }}"
+                                            class="rounded-circle shadow-sm"
+                                            style="
+                                            width: 100px;
+                                            height: 100px;
+                                            object-fit: cover;
+                                        "
+                                    >
+
+                                </div>
+
+                            {% endif %}
+
+
+                            {{ form.image }}
+
+                            {% for error in form.image.errors %}
+
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+
+                            {% endfor %}
+
+                            <div class="form-text">
+                                در صورت انتخاب تصویر جدید، تصویر قبلی جایگزین می‌شود.
+                            </div>
+
+                        </div>
+
+
+                        <!-- Biography -->
+
+                        <div class="col-12">
+
+                            <label
+                                    for="{{ form.bio.id_for_label }}"
+                                    class="form-label"
+                            >
+                                {{ form.bio.label }}
+                            </label>
+
+                            {{ form.bio }}
+
+                            {% for error in form.bio.errors %}
+
+                                <div class="text-danger small mt-1">
+                                    {{ error }}
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+
+                        <!-- Buttons -->
+
+                        <div class="col-12">
+
+                            <hr class="my-2">
+
+                            <div class="d-flex flex-wrap gap-2 mt-3">
+
+                                <button
+                                        type="submit"
+                                        class="btn btn-primary px-4"
+                                >
+
+                                    <i class="bi bi-check2-circle me-1"></i>
+
+                                    ذخیره تغییرات
+
+                                </button>
+
+
+                                <a
+                                        href="{% url 'author_list' %}"
+                                        class="btn btn-outline-secondary px-4"
+                                >
+
+                                    <i class="bi bi-arrow-right me-1"></i>
+
+                                    انصراف
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+{% endblock %}
+

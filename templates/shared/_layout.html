@@ -1,0 +1,45 @@
+{% load render_partial %}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    {% include 'shared/header_references.html' %}
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+{% render_partial 'home.views.navbar_component' %}
+
+<!-- ================= HERO ================= -->
+
+{% render_partial 'home.views.hero_component' %}
+
+<!-- ================= STATISTICS ================= -->
+
+{% render_partial 'home.views.statistics_component' %}
+
+<!-- ================= QUICK ACCESS ================= -->
+
+{% render_partial 'home.views.quick_access_component' %}
+
+<!-- ================= Content ================= -->
+
+{% block content %}{% endblock %}
+
+<!-- ================= FOOTER ================= -->
+
+{% render_partial 'home.views.footer_component' %}
+
+
+
+
+{% include 'shared/footer_references.html' %}
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            <i class="bi bi-book-half me-1"></i>
+            کتابخانه من
+        </a>
+
+        <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="نمایش منو"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm theme-toggle ms-2"
+                data-theme-toggle
+                aria-label="فعال کردن تم تاریک"
+        >
+            <i class="bi bi-moon-stars" data-theme-icon></i>
+            <span class="d-none d-sm-inline ms-1" data-theme-label>تم تاریک</span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'book_list' %}">
+                        کتاب‌ها
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'author_list' %}">
+                        نویسندگان
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'category_list' %}">
+                        دسته‌بندی‌ها
+                    </a>
+                </li>
+            </ul>
+
+            <div class="d-flex gap-2">
+
+                <div class="d-flex gap-2 align-items-center">
+
+                    {% if user.is_authenticated %}
+
+                        {% if user.first_name or user.last_name %}
+
+                            <p class="mb-0">
+                                {{ user.first_name }} {{ user.last_name }} عزیز، خوش آمدی
+                            </p>
+
+                        {% else %}
+
+                            <p class="mb-0">
+                                {{ user.username }} عزیز، خوش آمدی
+                            </p>
+
+                        {% endif %}
+
+                        <a
+                                href="{% url 'profile' %}"
+                                class="btn btn-outline-primary"
+                        >
+                            پنل کاربری
+                        </a>
+
+                        <a
+                                href="{% url 'logout' %}"
+                                class="btn btn-outline-danger"
+                        >
+                            خروج
+                        </a>
+
+                    {% else %}
+
+                        <a
+                                href="{% url 'login' %}"
+                                class="btn btn-outline-primary"
+                        >
+                            ورود
+                        </a>
+
+                        <a
+                                href="{% url 'register' %}"
+                                class="btn btn-primary"
+                        >
+                            ثبت نام
+                        </a>
+
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
